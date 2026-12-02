@@ -6,6 +6,39 @@
   },
   "publications": [
     {
+      "abstract": "Introduces a letsR framework that connects geographic, environmental and trait spaces using presence–absence matrices. An example with terrestrial mammals shows how properties of climatic space relate to geographic patterns of diversity.",
+      "externalUrl": "https://doi.org/10.1111/2041-210x.70421",
+      "authors": [
+        "Bruno Vilela",
+        "Bruna M. Farina",
+        "Ricardo Dobrovolski",
+        "Sidney F. Gouveia",
+        "José Alexandre F. Diniz‐Filho",
+        "Thiago F. Rangel",
+        "Trevor S. Fristoe",
+        "Carlos Calderón del Cid",
+        "Marco Túlio Pacheco Coelho",
+        "Catherine H. Graham",
+        "Fabricio Villalobos"
+      ],
+      "scholarUrl": "https://scholar.google.com/scholar?q=Mapping%20diversity%20through%20geographical%2C%20environmental%20and%20attribute%20spaces",
+      "theme": "Macroecology",
+      "themes": [
+        "Macroecology",
+        "Biodiversity",
+        "Spatial Ecology",
+        "Functional Ecology",
+        "Computational Ecology"
+      ],
+      "citations": 0,
+      "journal": "Methods in Ecology and Evolution",
+      "title": "Mapping diversity through geographical, environmental and attribute spaces",
+      "type": "Article",
+      "source": "CrossRef",
+      "year": 2026,
+      "doi": "10.1111/2041-210x.70421"
+    },
+    {
       "abstract": "Analyzes age-related trends in niche position and specialization in Neotropical vertebrates.",
       "citationSource": "CrossRef",
       "externalUrl": "https://doi.org/10.1002/ecog.08192",
@@ -41,11 +74,11 @@
         "André Luís da Cruz"
       ],
       "scholarUrl": "https://scholar.google.com/scholar?q=Feeding%20induces%20morphological%20remodeling%20but%20not%20metabolic%20activation%20in%20Boa%20constrictor%20(Serpentes%2C%20Boidae)",
-      "theme": "Evolution",
+      "theme": "Physiology",
       "themes": [
-        "Evolution",
         "Physiology",
-        "Functional Ecology"
+        "Functional Ecology",
+        "Herpetology"
       ],
       "citations": 0,
       "journal": "Comparative Biochemistry and Physiology B-Biochemistry & Molecular Biology",
@@ -91,12 +124,11 @@
         "Deborah Faria"
       ],
       "scholarUrl": "https://scholar.google.com/scholar?q=The%20role%20of%20cacao%20agroforests%20as%20foraging%20grounds%20for%20two%20bat%20species%20in%20southern%20Bahia%2C%20Brazil",
-      "theme": "Conservation",
+      "theme": "Agroforestry",
       "themes": [
-        "Conservation",
         "Agroforestry",
-        "Biodiversity",
-        "Human Ecology"
+        "Functional Ecology",
+        "Conservation"
       ],
       "citations": 0,
       "journal": "Forest Ecology and Management",
@@ -114,12 +146,11 @@
         "Adalberto Luis Val"
       ],
       "scholarUrl": "https://scholar.google.com/scholar?q=White%20muscle%20and%20mitochondrial%20traits%20under%20different%20locomotor%20demands%20in%20Amazonian%20fishes",
-      "theme": "Comparative Ecology",
+      "theme": "Physiology",
       "themes": [
-        "Comparative Ecology",
-        "Functional Ecology",
         "Physiology",
-        "Biodiversity"
+        "Comparative Ecology",
+        "Functional Ecology"
       ],
       "citations": 0,
       "journal": "Comparative Biochemistry and Physiology. Part A, Molecular & Integrative Physiology",
@@ -138,9 +169,12 @@
         "Thuane Bochorny",
         "Juliana Gastaldello Rando"
       ],
-      "theme": "Evolution",
+      "theme": "Conservation",
       "themes": [
-        "Evolution"
+        "Conservation",
+        "Phylogenetics",
+        "Evolution",
+        "Plant Biology"
       ],
       "citations": 0,
       "journal": "PLANTS, PEOPLE, PLANET",
@@ -236,8 +270,9 @@
         "Alessandra Selbach Schnadelbach"
       ],
       "scholarUrl": "https://scholar.google.com/scholar?q=Unraveling%20the%20species%20complex%20of%20the%20fire%20bee%20Oxytrigona%20tataira%20(Hymenoptera%2C%20Apidae%2C%20Meliponini)%3A%20an%20integrative%20approach",
-      "theme": "Biodiversity",
+      "theme": "Taxonomy",
       "themes": [
+        "Taxonomy",
         "Biodiversity"
       ],
       "citations": 0,
@@ -315,11 +350,12 @@
         "Carolina L. Morales",
         "Daniel de Paiva Silva"
       ],
-      "theme": "Evolution",
+      "theme": "Invasion Biology",
       "themes": [
-        "Evolution",
+        "Invasion Biology",
+        "Ecological Niche",
         "Biogeography",
-        "Ecological Niche"
+        "Ecological Modelling"
       ],
       "citations": 0,
       "journal": "Ecology and Evolution",
@@ -346,8 +382,6 @@
       "theme": "Evolution",
       "themes": [
         "Evolution",
-        "Data Science",
-        "Biodiversity",
         "Plant Biology"
       ],
       "citations": 0,
@@ -417,11 +451,11 @@
         "Bruno Vilela",
         "Rafael Molina‐Venegas"
       ],
-      "theme": "Evolution",
+      "theme": "Phylogenetics",
       "themes": [
-        "Evolution",
-        "Biogeography",
-        "Macroecology"
+        "Phylogenetics",
+        "Computational Ecology",
+        "Evolution"
       ],
       "citations": 0,
       "journal": "Global Ecology and Biogeography",
@@ -474,10 +508,11 @@
         "Bruno Vilela",
         "Daniel Paiva Silva"
       ],
-      "theme": "Climate Change",
+      "theme": "Macroecology",
       "themes": [
-        "Climate Change",
-        "Macroecology"
+        "Macroecology",
+        "Invasion Biology",
+        "Climate Change"
       ],
       "citations": 0,
       "journal": "Biological Invasions",
@@ -495,9 +530,11 @@
         "Bruno Vilela",
         "Wilfried Klein"
       ],
-      "theme": "Biodiversity",
+      "theme": "Physiology",
       "themes": [
-        "Biodiversity"
+        "Physiology",
+        "Comparative Ecology",
+        "Herpetology"
       ],
       "citations": 0,
       "journal": "Zoology",
@@ -545,7 +582,9 @@
       ],
       "theme": "Biogeography",
       "themes": [
-        "Biogeography"
+        "Biogeography",
+        "Macroecology",
+        "Spatial Ecology"
       ],
       "citations": 0,
       "journal": "Ecography",
@@ -565,11 +604,11 @@
         "Bruno Vilela",
         "Hilton F. Japyassu"
       ],
-      "theme": "Data Science",
+      "theme": "Ecological Modelling",
       "themes": [
-        "Data Science",
         "Ecological Modelling",
-        "Conservation"
+        "Conservation",
+        "Functional Ecology"
       ],
       "citations": 0,
       "journal": "Ecological Modelling",
@@ -593,7 +632,8 @@
       "theme": "Climate Change",
       "themes": [
         "Climate Change",
-        "Biogeography"
+        "Biogeography",
+        "Invasion Biology"
       ],
       "citations": 0,
       "journal": "Diversity",
@@ -619,11 +659,11 @@
         "Ricardo Dobrovolski",
         "Favízia Freitas de Oliveira"
       ],
-      "theme": "Conservation",
+      "theme": "Macroecology",
       "themes": [
-        "Conservation",
-        "Climate Change",
-        "Macroecology"
+        "Macroecology",
+        "Biogeography",
+        "Ecological Niche"
       ],
       "citations": 0,
       "journal": "Insect Conservation and Diversity",
@@ -647,7 +687,7 @@
       "themes": [
         "Physiology",
         "Functional Ecology",
-        "Evolution"
+        "Herpetology"
       ],
       "citations": 0,
       "journal": "Comparative Biochemistry and Physiology Part A: Molecular & Integrative Physiology",
@@ -695,9 +735,10 @@
         "JL Carraro",
         "U Pinheiro"
       ],
-      "theme": "Biodiversity",
+      "theme": "Functional Ecology",
       "themes": [
-        "Biodiversity"
+        "Functional Ecology",
+        "Biogeography"
       ],
       "citations": 0,
       "journal": "Marine Ecology Progress Series",
@@ -775,8 +816,9 @@
         "Milton Cezar Ribeiro",
         "Joaquín Hortal"
       ],
-      "theme": "Biodiversity",
+      "theme": "Conservation",
       "themes": [
+        "Conservation",
         "Biodiversity"
       ],
       "citations": 0,
@@ -855,7 +897,7 @@
       "themes": [
         "Conservation",
         "Climate Change",
-        "Biodiversity"
+        "Herpetology"
       ],
       "citations": 0,
       "journal": "Climatic Change",
@@ -1004,7 +1046,9 @@
       ],
       "theme": "Macroecology",
       "themes": [
-        "Macroecology"
+        "Macroecology",
+        "Computational Ecology",
+        "Data Science"
       ],
       "citations": 0,
       "journal": "Frontiers in Genetics",
@@ -1026,9 +1070,11 @@
         "Fernando Leal",
         "Rafael de Sá"
       ],
-      "theme": "Biodiversity",
+      "theme": "Natural History",
       "themes": [
-        "Biodiversity"
+        "Natural History",
+        "Herpetology",
+        "Taxonomy"
       ],
       "citations": 0,
       "journal": "Studies on Neotropical Fauna and Environment",
@@ -1176,11 +1222,11 @@
         "Mark I. Stevens",
         "Michael P. Schwarz"
       ],
-      "theme": "Conservation",
+      "theme": "Climate Change",
       "themes": [
-        "Conservation",
         "Climate Change",
-        "Ecological Modelling"
+        "Ecological Modelling",
+        "Biogeography"
       ],
       "citations": 0,
       "journal": "Insect Conservation and Diversity",
@@ -1313,11 +1359,11 @@
         "Xiangping Wang",
         "David Zeleny"
       ],
-      "theme": "Biogeography",
+      "theme": "Macroecology",
       "themes": [
-        "Biogeography",
+        "Macroecology",
         "Data Science",
-        "Macroecology"
+        "Computational Ecology"
       ],
       "citations": 0,
       "journal": "Journal of Biogeography",
@@ -1429,9 +1475,10 @@
         "Barnagleison Silva Lisboa",
         "Filipe Augusto Cavalcanti do Nascimento"
       ],
-      "theme": "Biodiversity",
+      "theme": "Natural History",
       "themes": [
-        "Biodiversity"
+        "Natural History",
+        "Herpetology"
       ],
       "citations": 0,
       "journal": "Journal of Natural History",

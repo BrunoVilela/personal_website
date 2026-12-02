@@ -3,6 +3,7 @@ import { getPublicationsContent } from "@/lib/content";
 
 const ORCID_ID = "0000-0003-4072-0558";
 const ORCID_API = `https://pub.orcid.org/v3.0/${ORCID_ID}/works`;
+const EXCLUDED_DOIS = new Set(["10.1007/s10531-025-03236-1"]);
 const CROSSREF_HEADERS = {
   Accept: "application/json",
   "User-Agent": "BrunoVilelaAcademicWebsite/1.0 (mailto:bruno.vilela@ufba.br)"
@@ -84,8 +85,10 @@ async function toPublication(group: OrcidGroup, localPublications: Publication[]
   if (!summary || !title) return null;
 
   const doi = findExternalId(summary, "doi");
+  if (doi && EXCLUDED_DOIS.has(doi.toLowerCase())) return null;
   const crossref = doi ? await fetchCrossRefByDoi(doi) : await fetchCrossRefByTitle(title);
   const resolvedDoi = doi || clean(crossref?.DOI);
+  if (resolvedDoi && EXCLUDED_DOIS.has(resolvedDoi.toLowerCase())) return null;
   const parsedYearValue = summary["publication-date"]?.year?.value;
   const parsedYear = parsedYearValue ? Number(parsedYearValue) : undefined;
   const localPublication = findLocalPublication(localPublications, title, resolvedDoi);
@@ -97,13 +100,16 @@ async function toPublication(group: OrcidGroup, localPublications: Publication[]
     "ORCID-indexed publication";
   const authors = crossref?.author?.map((author) => `${author.given ?? ""} ${author.family ?? ""}`.trim()).filter(Boolean);
   const titleForDisplay = clean(crossref?.title?.[0]) || title;
+  const themes = localPublication?.themes?.length
+    ? localPublication.themes
+    : localPublication?.theme ? [localPublication.theme] : inferThemes(titleForDisplay);
 
   return {
     title: titleForDisplay,
     year,
     type: mapWorkType(crossref?.type ?? summary.type),
-    theme: inferThemes(`${title} ${journal}`)[0],
-    themes: inferThemes(`${titleForDisplay} ${journal}`),
+    theme: themes[0],
+    themes,
     authors: authors?.length ? authors : localPublication?.authors ?? ["Bruno Vilela de Moraes e Silva"],
     journal,
     doi: resolvedDoi ?? localPublication?.doi,
@@ -163,8 +169,9 @@ function findExternalId(summary: OrcidWorkSummary, type: string) {
 function findLocalPublication(localPublications: Publication[], title: string, doi?: string) {
   const normalizedTitle = normalize(title);
   const normalizedDoi = doi?.toLowerCase();
+  const doiMatch = normalizedDoi && localPublications.find((publication) => publication.doi?.toLowerCase() === normalizedDoi);
+  if (doiMatch) return doiMatch;
   return localPublications.find((publication) => {
-    if (normalizedDoi && publication.doi?.toLowerCase() === normalizedDoi) return true;
     const localTitle = normalize(publication.title);
     return localTitle === normalizedTitle || localTitle.includes(normalizedTitle) || normalizedTitle.includes(localTitle);
   });
@@ -192,7 +199,11 @@ function mergePublications(primary: Publication[], fallback: Publication[]) {
     }
     merged[existingIndex] = mergePublicationMetadata(merged[existingIndex], normalizedItem);
   }
-  return dedupePublications(enrichKeyPublicationThemes(merged)).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+  const enriched = enrichKeyPublicationThemes(merged).map((item) => {
+    const curated = findLocalPublication(fallback, item.title, item.doi);
+    return curated ? { ...item, theme: curated.theme, themes: curated.themes } : item;
+  });
+  return dedupePublications(enriched).sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
 }
 
 function mergePublicationMetadata(primary: Publication, fallback: Publication): Publication {
@@ -505,6 +516,8 @@ function enrichKeyPublicationThemes(items: Publication[]) {
       journal: "Zoologia",
       authors: ["Filipe A. Nascimento", "Bruno Vilela", "Barnagleison Lisboa"]
     },
+    { match: "bioregionalization of the southwest atlantic ocean", themes: ["Biogeography", "Functional Ecology", "Macroecology", "Conservation"] },
+    { match: "exponential phase of covid19 expansion", themes: ["Human Ecology", "Spatial Ecology", "Ecological Modelling"] },
     { match: "letsr a new r package", themes: ["Macroecology", "Data Science", "Computational Ecology"] },
     { match: "expowo", themes: ["Data Science", "Biodiversity", "Biogeography", "Computational Ecology"] },
     { match: "clade replacement theory", themes: ["Macroevolution", "Evolution", "Biodiversity"] },
@@ -566,13 +579,14 @@ function inferThemes(value: string) {
   if (text.includes("climate") || text.includes("warming") || text.includes("future scenario")) themes.push("Climate Change");
   if (text.includes("evolution") || text.includes("evolucao") || text.includes("phylogen") || text.includes("diversification") || text.includes("clade")) themes.push("Evolution");
   if (text.includes("clade") || text.includes("diversification") || text.includes("macroevolution")) themes.push("Macroevolution");
-  if (text.includes("biogeograph") || text.includes("distribution") || text.includes("range") || text.includes("niche")) themes.push("Biogeography");
+  if (text.includes("biogeograph") || /\b(distributions?|ranges?|niches?)\b/.test(text)) themes.push("Biogeography");
   if (text.includes("niche")) themes.push("Ecological Niche");
   if (text.includes("macroecolog") || text.includes("large scale") || text.includes("global")) themes.push("Macroecology");
-  if (text.includes(" r ") || text.includes("package") || text.includes("data") || text.includes("model") || text.includes("algorithm") || text.includes("workflow")) themes.push("Data Science");
+  if (/\b(r packages?|algorithms?|workflows?|data (analysis|handling|mining))\b/.test(text)) themes.push("Data Science");
   if (text.includes("model") || text.includes("simulation") || text.includes("predict")) themes.push("Ecological Modelling");
-  if (text.includes("spatial") || text.includes("space") || text.includes("map")) themes.push("Spatial Ecology");
-  return themes.length ? Array.from(new Set(themes)) : ["Biodiversity"];
+  if (/\b(spatial|maps?|mapping)\b/.test(text)) themes.push("Spatial Ecology");
+  if (/\b(biodiversity|species richness|species diversity)\b/.test(text)) themes.push("Biodiversity");
+  return themes.length ? themes : ["Unclassified"];
 }
 
 function clean(value?: string) {

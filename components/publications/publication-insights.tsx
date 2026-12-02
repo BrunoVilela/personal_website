@@ -195,10 +195,10 @@ export function PublicationInsights({ publications, activeQuery = "", activeThem
                 const publication = keyPublication.publication;
                 return (
                   <article key={keyPublication.title} className="grid min-w-full gap-0 lg:grid-cols-[0.9fr_1.1fr]">
-                    <div className={cn("relative min-h-72 overflow-hidden lg:min-h-[28rem]", keyPublication.imageFit === "contain" ? "bg-white" : "bg-muted")}>
+                    {keyPublication.imageUrl && <div className={cn("relative min-h-72 overflow-hidden lg:min-h-[28rem]", keyPublication.imageFit === "contain" ? "bg-white" : "bg-muted")}>
                       <Image
                         src={keyPublication.imageUrl}
-                        alt={keyPublication.imageAlt}
+                        alt={keyPublication.imageAlt ?? ""}
                         fill
                         sizes="(min-width: 1024px) 38vw, 100vw"
                         priority={index === 0}
@@ -208,8 +208,8 @@ export function PublicationInsights({ publications, activeQuery = "", activeThem
                         <p className="text-xs font-medium uppercase tracking-wider text-white/75">{keyPublication.imageCredit}</p>
                         <p className="mt-1 text-sm font-semibold">{publication?.journal ?? keyPublication.journal}</p>
                       </div>
-                    </div>
-                    <div className="flex min-h-72 flex-col justify-between p-5 md:p-7 lg:min-h-[28rem]">
+                    </div>}
+                    <div className={cn("flex min-h-72 flex-col justify-between p-5 md:p-7 lg:min-h-[28rem]", !keyPublication.imageUrl && "lg:col-span-2")}>
                       <div>
                         <div className="flex flex-wrap items-center gap-2 text-accent">
                           <Award className="size-4" />
@@ -219,7 +219,7 @@ export function PublicationInsights({ publications, activeQuery = "", activeThem
                         <h3 className="mt-4 font-serif text-2xl font-bold leading-tight md:text-3xl">{publication?.title ?? keyPublication.title}</h3>
                         <p className="mt-4 text-sm leading-6 text-muted-foreground md:text-base">{keyPublication.reason}</p>
                         <div className="mt-5 flex flex-wrap gap-2">
-                          {keyPublication.themes.map((theme) => <Badge key={theme} variant="secondary">{theme}</Badge>)}
+                          {(publication ? getThemes(publication) : keyPublication.themes).map((theme) => <Badge key={theme} variant="secondary">{theme}</Badge>)}
                         </div>
                       </div>
                       <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
@@ -371,6 +371,14 @@ function scale(value: number, min: number, max: number) {
 }
 
 const keyPublications = [
+  {
+    match: "Mapping diversity through geographical, environmental and attribute spaces",
+    title: "Mapping diversity through geographical, environmental and attribute spaces",
+    year: 2026,
+    journal: "Methods in Ecology and Evolution",
+    themes: ["Macroecology", "Biodiversity", "Spatial Ecology", "Functional Ecology", "Computational Ecology"],
+    reason: "Extends letsR to connect geographic, environmental, and trait spaces, using terrestrial mammals to show how patterns in one space can be mapped onto the others."
+  },
   {
     match: "letsR: a new R package",
     title: "letsR: a new R package for data handling and analysis in macroecology",
