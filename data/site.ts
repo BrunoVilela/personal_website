@@ -32,14 +32,14 @@ export const navigation = [
 ];
 
 export const scholarMetrics = {
-  citations: 4517,
-  hIndex: 21,
-  i10Index: 32,
-  citationsSince2021: 3670,
+  citations: 5033,
+  hIndex: 22,
+  i10Index: 33,
+  citationsSince2021: 4177,
   hIndexSince2021: 19,
-  i10IndexSince2021: 30,
+  i10IndexSince2021: 32,
   source: "Google Scholar",
-  updatedAt: "2026-06-15"
+  updatedAt: "2026-12-04"
 };
 
 export const metrics = [
